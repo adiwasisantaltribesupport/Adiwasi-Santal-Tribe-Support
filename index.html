@@ -71,6 +71,25 @@ footer{background:var(--deep);color:white;text-align:center;padding:30px 6%}foot
       <p>अपनी संस्कृति, कला, कार्यक्रम या उपलब्धि से जुड़ी पोस्ट साझा करें। प्रकाशित करने से पहले सामग्री की जाँच और अनुमति ली जाएगी।</p>
       <span class="lang">Santhali</span><span class="lang">हिंदी</span><span class="lang">English</span>
     </div>
+    <div id="auto-gallery" style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 25px;"></div>
+
+    <script>
+      fetch("https://github.com")
+        .then(res => res.json())
+        .then(files => {
+          const gallery = document.getElementById("auto-gallery");
+          if (Array.isArray(files)) {
+            files.forEach(file => {
+              if (file.name.match(/\.(jpg|jpeg|png|webp)$/i)) {
+                const img = document.createElement("img");
+                img.src = file.download_url;
+                img.style = "width: 280px; height: 220px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);";
+                gallery.appendChild(img);
+              }
+            });
+          }
+        });
+    </script>
   </section>
 
   <section id="submit">
